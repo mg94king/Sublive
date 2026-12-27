@@ -55,3 +55,10 @@ gradle wrapper --gradle-version 8.7
 `app/src/main/res/mipmap-*` قرار دارد و به‌صورت adaptive icon هم تنظیم شده است.
 منبع ۵۱۲ پیکسلی آیکون به‌صورت base64 در `icon/ic_launcher_512.png.b64` نگه داشته
 می‌شود؛ برای بازتولید PNGها: `python3 tools/generate_icons.py`
+
+## نسخه ۱.۳
+
+رفع خطای «Failed resolution of: Lcom/google/mlkit/nl/translate/R$xml;» در
+بیلد دستی: منابع ML Kit Translate (`res/raw` و `res/xml`) در لینک aapt2
+جا افتاده بودند و کلاس‌های `R$raw`/`R$xml` تولید نمی‌شدند. در بیلد دستی
+باید منابع همه AARها کامپایل و لینک شوند.
