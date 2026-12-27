@@ -25,7 +25,22 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        try {
+            buildUi()
+        } catch (t: Throwable) {
+            // Never die silently on launch: show the error so it can be reported.
+            val tv = TextView(this).apply {
+                text = "خطا هنگام شروع SubLive:\n\n" +
+                    android.util.Log.getStackTraceString(t)
+                textSize = 13f
+                setPadding(40, 56, 40, 40)
+                setTextIsSelectable(true)
+            }
+            setContentView(ScrollView(this).apply { addView(tv) })
+        }
+    }
 
+    private fun buildUi() {
         val prefs = getSharedPreferences("s", MODE_PRIVATE)
         val saved = prefs.getStringSet("langs", Langs.defaults) ?: Langs.defaults
 
